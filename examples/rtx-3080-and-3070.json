@@ -1,0 +1,282 @@
+[
+ {
+  "for": [
+   "NVIDIA GeForce RTX 3080",
+   {
+    "a_dtype": "int8",
+    "as_dtype": "float32",
+    "b_dtype": "uint4",
+    "bs_dtype": "bfloat16",
+    "c_dtype": "bfloat16",
+    "has_bias": false,
+    "has_zero_point": false,
+    "input_quant_mode": "dynamic_group",
+    "input_scale_group_size": 128,
+    "is_fp_zero_point": false,
+    "num_experts": 0,
+    "pad_shape_k": 0,
+    "pad_shape_n": 0,
+    "shape_k": 6656,
+    "shape_n": 39936,
+    "sm_version": 86,
+    "use_fused_e8m0_scale": false,
+    "use_int_weight_scale": false,
+    "use_packed_k_layout": false,
+    "weight_scale_2_type": "none",
+    "weight_scale_group_size": 128,
+    "weight_scale_group_size_n": 0,
+    "weight_scale_type": "group"
+   }
+  ],
+  "measured": [
+   {
+    "rows": 64,
+    "default_us": 319.487988948822,
+    "us": 257.02399015426636
+   },
+   {
+    "rows": 128,
+    "default_us": 509.95200872421265,
+    "us": 471.0400104522705
+   }
+  ],
+  "ranges": [
+   [
+    0,
+    64,
+    {
+     "block_shape": [
+      64,
+      256,
+      128
+     ],
+     "warp_shape": [
+      32,
+      64,
+      128
+     ],
+     "num_stages": 2,
+     "num_ctas_per_sm": 1,
+     "use_stream_k": true,
+     "smem_reuse_mode": "all_stages",
+     "output_chunk_rows": 0,
+     "evict_weights_first": true,
+     "raster_group_m": 1,
+     "consumer_stage_unroll": 2
+    }
+   ],
+   [
+    64,
+    128,
+    {
+     "block_shape": [
+      128,
+      128,
+      128
+     ],
+     "warp_shape": [
+      64,
+      32,
+      128
+     ],
+     "num_stages": 2,
+     "num_ctas_per_sm": 1,
+     "use_stream_k": true,
+     "raster_group_m": 1,
+     "evict_weights_first": false,
+     "consumer_stage_unroll": 2
+    }
+   ],
+   [
+    128,
+    144,
+    {
+     "block_shape": [
+      48,
+      256,
+      128
+     ],
+     "warp_shape": [
+      48,
+      32,
+      128
+     ],
+     "use_stream_k": true,
+     "use_f16_accum": false,
+     "num_sms": 68,
+     "num_stages": 3,
+     "num_ctas_per_sm": 1,
+     "output_chunk_rows": 0,
+     "use_pdl": false,
+     "mma_type": "mma",
+     "raster_group_m": 12
+    }
+   ],
+   [
+    144,
+    1073741824,
+    {
+     "block_shape": [
+      64,
+      256,
+      128
+     ],
+     "warp_shape": [
+      64,
+      32,
+      128
+     ],
+     "use_stream_k": true,
+     "use_f16_accum": false,
+     "num_sms": 68,
+     "num_stages": 3,
+     "num_ctas_per_sm": 1,
+     "output_chunk_rows": 0,
+     "use_pdl": false,
+     "mma_type": "mma",
+     "raster_group_m": 9
+    }
+   ]
+  ]
+ },
+ {
+  "for": [
+   "NVIDIA GeForce RTX 3070",
+   {
+    "a_dtype": "int8",
+    "as_dtype": "float32",
+    "b_dtype": "uint4",
+    "bs_dtype": "bfloat16",
+    "c_dtype": "bfloat16",
+    "has_bias": false,
+    "has_zero_point": false,
+    "input_quant_mode": "dynamic_group",
+    "input_scale_group_size": 128,
+    "is_fp_zero_point": false,
+    "num_experts": 0,
+    "pad_shape_k": 0,
+    "pad_shape_n": 0,
+    "shape_k": 6656,
+    "shape_n": 39936,
+    "sm_version": 86,
+    "use_fused_e8m0_scale": false,
+    "use_int_weight_scale": false,
+    "use_packed_k_layout": false,
+    "weight_scale_2_type": "none",
+    "weight_scale_group_size": 128,
+    "weight_scale_group_size_n": 0,
+    "weight_scale_type": "group"
+   }
+  ],
+  "measured": [
+   {
+    "rows": 64,
+    "default_us": 468.9919948577881,
+    "us": 374.783992767334
+   },
+   {
+    "rows": 128,
+    "default_us": 755.7119727134705,
+    "us": 684.0320229530334
+   }
+  ],
+  "ranges": [
+   [
+    0,
+    64,
+    {
+     "block_shape": [
+      64,
+      128,
+      128
+     ],
+     "warp_shape": [
+      32,
+      64,
+      128
+     ],
+     "num_stages": 2,
+     "num_ctas_per_sm": 2,
+     "use_stream_k": false,
+     "smem_reuse_mode": "all_stages",
+     "output_chunk_rows": 64,
+     "evict_weights_first": true,
+     "raster_group_m": 8,
+     "consumer_stage_unroll": 2
+    }
+   ],
+   [
+    64,
+    128,
+    {
+     "block_shape": [
+      128,
+      128,
+      128
+     ],
+     "warp_shape": [
+      64,
+      32,
+      128
+     ],
+     "num_stages": 2,
+     "num_ctas_per_sm": 1,
+     "use_stream_k": true,
+     "raster_group_m": 1,
+     "evict_weights_first": false,
+     "consumer_stage_unroll": 2
+    }
+   ],
+   [
+    128,
+    144,
+    {
+     "block_shape": [
+      48,
+      256,
+      128
+     ],
+     "warp_shape": [
+      48,
+      32,
+      128
+     ],
+     "use_stream_k": true,
+     "use_f16_accum": false,
+     "num_sms": 46,
+     "num_stages": 3,
+     "num_ctas_per_sm": 1,
+     "output_chunk_rows": 0,
+     "use_pdl": false,
+     "mma_type": "mma",
+     "raster_group_m": 9
+    }
+   ],
+   [
+    144,
+    1073741824,
+    {
+     "block_shape": [
+      64,
+      256,
+      128
+     ],
+     "warp_shape": [
+      64,
+      32,
+      128
+     ],
+     "use_stream_k": true,
+     "use_f16_accum": false,
+     "num_sms": 46,
+     "num_stages": 3,
+     "num_ctas_per_sm": 1,
+     "output_chunk_rows": 0,
+     "use_pdl": false,
+     "mma_type": "mma",
+     "raster_group_m": 7
+    }
+   ]
+  ]
+ }
+]

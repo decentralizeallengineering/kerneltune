@@ -1,0 +1,4 @@
+Copyright 2026 decentralizeallengineering
+
+kerneltune calls Humming (https://github.com/vllm-project/humming, Apache-2.0) and can load itself into vLLM
+(https://github.com/vllm-project/vllm, Apache-2.0). It contains no code of either.
