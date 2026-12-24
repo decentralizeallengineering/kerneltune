@@ -19,6 +19,8 @@ One layer of 39,936 by 6,656, 4-bit weights and 8-bit inputs in groups of 128, r
 
 Needs an NVIDIA GPU with nothing else running on it.
 
+Ubuntu and Debian refuse `pip install` outside a virtual environment. There, first run `sudo apt install git python3-venv && python3 -m venv .venv && . .venv/bin/activate`.
+
 ```
 pip install "kerneltune[gpu] @ git+https://github.com/decentralizeallengineering/kerneltune"
 kerneltune --shape 39936,6656 --rows 64,128
