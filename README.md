@@ -38,7 +38,7 @@ A line in the log says when measured layouts are in use. In your own code: `from
 
 ## How it decides
 
-1. Tile sizes first: 375 to 486 candidates. Then buffering and pipeline depth of the best five, then load order and loop unrolling of the best four.
+1. Tile sizes first: 375 candidates for 64 rows, 486 for 128, and 66 to 972 for the other row counts up to 2,048. For a few of those, such as 161 to 176, no shape fits and the default stays. Then buffering and pipeline depth of the best five, then load order and loop unrolling of the best four.
 2. Each round looks at all candidates three times and at the best quarter seven times. The candidates take turns, so a card that warms up slows all of them alike.
 3. Before every timed call the cache is flushed, because in a model the weights come from memory.
 4. A layout counts only if its output matches the default's to within 0.5 percent, which is 16-bit rounding.
